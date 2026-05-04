@@ -1,143 +1,55 @@
-PStore - Laravel E-commerce Platform with Docker
+## Product Management API (Laravel)
 
-![Docker](https://img.shields.io/badge/Docker-%E2%9C%93-blue)
-![Laravel](https://img.shields.io/badge/Laravel-%E2%9C%93-red)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-%E2%9C%93-blue)
-![Nginx](https://img.shields.io/badge/Nginx-%E2%9C%93-green)
+1. Project Overview
 
+    This project is a simple RESTful API built using Laravel that allows a vendor to manage products programmatically. It supports full CRUD operations with validation and authentication using Laravel Sanctum.
 
-🚀 Quick Start
-Prerequisites
+## ⚙️ Features Implemented:
 
-    Docker & Docker Compose
+2. 🟢 CRUD Operations:
 
-    Git
+    The API supports the following endpoints:
 
-Installation in 3 Steps
-```bash
+    POST /api/vendor/products → Create a new product
+    GET /api/vendor/products → Retrieve all products
+    GET /api/vendor/products/{id} → Retrieve a single product
+    PUT /api/vendor/products/{id} → Update a product
+    DELETE /api/vendor/products/{id} → Delete a product
 
-# 1. Clone the project and set env configuration
-git clone [your-repo]
-cd pstore
+3. 🟢 Validation Rules:
 
-# 2. Setting Environnment configuration
-cp .env.example .env
-fill the values in .env like usernames and passwords
+  Each product request is validated:
 
-# 2. Start containers for dev environnment as an example
-docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d 
- --build
+  name → required, string
+  price → required, numeric
+  stock → required, integer
 
-# 3. Install pakages, set rights and generate APP_KEY
-docker exec pstore_dev_php composer install
-docker exec pstore_dev_php chmod -R 777 storage bootstrap/cache
-docker exec pstore_dev_php php artisan key:generate
+4. 🟢 Authentication (Sanctum):
 
-# 4. Run remaing migrations
-docker-compose exec php php artisan migrate
+  Laravel Sanctum is used to protect the API routes.
+  Only authenticated users (vendors) can access the product endpoints.
+  Token usage:
 
-# 5. Access the application
-http://localhost:8000
-```
+  A token is generated using Laravel Tinker:
 
-📦 Docker Services
+    $user = User::create([
+        'name' => 'vendor',
+        'email' => 'vendor@test.com',
+        'password' => bcrypt('123456')
+    ]);
 
-The application uses 4 interconnected containers:
-Service	Port	Description
-Nginx	8080	Web server with PHP-FPM
-PHP-FPM	9000	PHP processing for Laravel
-PostgreSQL	5432	Primary database
-pgAdmin	8081	PostgreSQL administration interface
+  $token = $user->createToken('vendor-token')->plainTextToken;
 
-🛠 Tech Stack
+  The token is then used in API requests:
 
-    Backend: Laravel 12+ with PHP 8.4
+  Authorization: Bearer YOUR_TOKEN
 
-    Database: PostgreSQL 16
+## 🧪 Testing Tools:
 
-    Web Server: Nginx
-
-    Containerization: Docker & Docker Compose
-
-
-⚙️ Configuration
-Environment Variables
-
-Copy the example file and adapt it:
-
-```bash
-cp .env.example .env
-```
-
-Useful Commands
-```bash
-
-# Run Laravel commands
-docker exec -it pstore_{env}_php php artisan [command]
-
-# Access PHP container shell
-docker exec -it pstore_{env}_php bash
-
-# View logs
-docker logs pstore_{env}_php
-docker logs pstore_{env}_nginx
-
-# Restart services
-docker-compose restart
-
-# Stop all services
-docker-compose down
-```
-
-🗄️ Database
-
-## PgAdmin Access:
-
-    URL: http://localhost:8081
-
-    Email/Password: see .env file
-
-
-Direct Connection:
-
-    Host: pgsql
-
-    Port: 5432
-
-
-🐛 Troubleshooting
-Issue: 403 Forbidden Error
-```bash
-
-# Check permissions
-docker compose exec -it php chmod -R 775 storage bootstrap/cache
-```
-
-Issue: Database Unreachable
-```bash
-# Check if PostgreSQL is running
-docker-compose ps pgsql
-
-To test sql in dev for example
-
-docker compose exec pgsql psql -U pstore -d pstore_dev_db
-```
-Issue: Dependencies Not Installed
-
-```bash
-
-# Install Composer manually
-docker exec -it pstore_php composer install
-
-```
-
-📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-👥 Authors
-
-    Areisto Team - Gaza 
-
-🎯 Project Status
-
-Active Development - Currently in development phase
+  Thunder Client Extentsion In VS Code used for testing API endpoints
+  Requests tested with JSON body and Bearer token authentication
+  Verified HTTP status codes:
+  200 OK → Success
+  201 Created → Product created
+  401 Unauthorized → Missing or invalid token
+  404 Not Found → Product not found

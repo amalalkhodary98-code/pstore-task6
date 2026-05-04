@@ -37,4 +37,4 @@ class Product extends Model
             $query->where('price', '<=', $price_max);
         });
     }
-}
+
