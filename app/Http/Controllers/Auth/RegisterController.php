@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
+use Illuminate\Support\Facades\Log;
 
 class RegisterController extends Controller
 {
@@ -23,7 +24,7 @@ class RegisterController extends Controller
     {
         try {
             $validated = $request->validated();
-            
+
             $user = User::create($validated);
 
             // Auto login the user
@@ -35,10 +36,9 @@ class RegisterController extends Controller
                 'user' => $user,
                 'redirect' => route('dashboard')
             ]);
-            
         } catch (\Exception $e) {
-            \Log::error('Registration error: ' . $e->getMessage());
-            
+            Log::error('Registration error: ' . $e->getMessage());
+
             return response()->json([
                 'success' => false,
                 'message' => 'حدث خطأ أثناء إنشاء الحساب',

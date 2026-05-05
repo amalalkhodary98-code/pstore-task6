@@ -53,3 +53,9 @@
   201 Created → Product created
   401 Unauthorized → Missing or invalid token
   404 Not Found → Product not found
+
+npm install
+npm install @vitejs/plugin-react
+
+npm run build
+php artisan migrate:fresh --seed

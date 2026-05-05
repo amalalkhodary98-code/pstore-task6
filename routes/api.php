@@ -8,8 +8,8 @@ Route::prefix('products')->group(function () {
     Route::get('/', [ProductController::class, 'index']);
 });
 
-Route::middleware('auth:sanctum')->group(function () {
+//Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('vendor')->group(function () {
         Route::apiResource('products', VendorProductController::class);
     });
-});
+//});
